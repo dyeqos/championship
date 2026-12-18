@@ -6,7 +6,11 @@ export const getParamOptions = (domain: string) => {
   return {
     ...query,
     data: computed(
-      () => query.data.value?.map((param) => ({ description: param.name, value: param.id })) || [],
+      () =>
+        query.data.value?.map((param) => ({
+          description: param.description,
+          value: param.value,
+        })) || [],
     ),
   };
 };

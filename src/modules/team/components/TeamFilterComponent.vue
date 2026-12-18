@@ -63,7 +63,7 @@ const searchTeams = async () => {
           :label="'Campeonato'"
           :options="
             championshipOptions?.map((c) => ({
-              description: c.name.name,
+              description: c.name.description,
               value: c.id,
             })) ?? []
           "

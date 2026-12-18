@@ -24,9 +24,9 @@ export const championshipStore = defineStore('championshipStore', () => {
     setChampionship(championshipData: Championship) {
       championship.value = {
         ...championshipData,
-        name: championshipData.name.id,
+        name: championshipData.name.value,
         management: championshipData.management,
-        category: championshipData.category.id,
+        category: championshipData.category.value,
       };
     },
     clearChampionship() {

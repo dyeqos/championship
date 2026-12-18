@@ -19,7 +19,7 @@ const statusColor = props.championship.state ? 'positive' : 'negative';
       <q-card-section class="q-pa-md">
         <div class="row justify-between">
           <div class="col" style="min-height: 64px">
-            <div class="text-h5 text-weight-bold">{{ props.championship.name.name }}</div>
+            <div class="text-h5 text-weight-bold">{{ props.championship.name.description }}</div>
           </div>
           <div class="row items-start">
             <dc-badge :label="statusLabel" :color="statusColor" />
