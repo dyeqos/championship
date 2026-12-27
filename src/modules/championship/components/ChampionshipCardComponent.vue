@@ -2,6 +2,7 @@
 import { useRouter } from 'vue-router';
 import { championshipStore } from '../store/ChampionshipStore';
 import { routeName } from '../../team/constants/RouteConstant';
+import { routeName as rounteNameFixture } from '../../fixture/constants/RouteConstant';
 import type { Championship } from '../interfaces/ChampionshipInterface';
 
 const router = useRouter();
@@ -75,7 +76,12 @@ const statusColor = props.championship.state ? 'positive' : 'negative';
             () => {
               router.push({
                 name: routeName.teamMain,
-                query: { championshipId: props.championship.id },
+                query: {
+                  championshipId: props.championship.name.value,
+                  category: props.championship.category.value,
+                  management: props.championship.management,
+                  version: props.championship.version,
+                },
               });
             }
           "
@@ -94,6 +100,19 @@ const statusColor = props.championship.state ? 'positive' : 'negative';
           "
           :outline="true"
           :tooltip="'Editar campeonato'"
+        />
+        <dc-button
+          rounded
+          icon="mdi-calendar"
+          color="primary"
+          tooltip="Ver calendario"
+          :action="
+            () =>
+              router.push({
+                name: rounteNameFixture.fixtureCalendar,
+                params: { id: championship.id },
+              })
+          "
         />
       </q-card-actions>
     </q-card>

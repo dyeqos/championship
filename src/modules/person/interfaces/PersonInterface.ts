@@ -1,7 +1,7 @@
 import type { GenderEnum } from '../enums/GenderEnum';
 
 export interface PersonInterface {
-  id: string | null;
+  id: number | null;
   numberIdentifier: number | null;
   lastName: string | null;
   firstName: string | null;

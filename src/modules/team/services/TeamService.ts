@@ -14,4 +14,8 @@ export const teamService = {
     });
     return data;
   },
+  async approveTeam(teamId: number) {
+    const { data } = await api.patch(`/team/${teamId}/approve`);
+    return data;
+  },
 };

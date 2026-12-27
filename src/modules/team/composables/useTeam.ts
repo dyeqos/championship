@@ -11,7 +11,7 @@ export const useTeam = () => {
     onSuccess: (newTeam: TeamInterface) => {
       notifySuccess('Equipo Creado');
       queryClient.invalidateQueries({
-        queryKey: ['championships'],
+        queryKey: ['teams'],
       });
 
       queryClient.setQueryData<TeamInterface[]>(['championships'], (oldData) =>

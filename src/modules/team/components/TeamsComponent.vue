@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { TeamInterface } from '../interfaces/TeamInterface';
+import type { TeamResponse } from '../interfaces/TeamInterface';
 import TeamComponent from './TeamComponent.vue';
 
-const { teams } = defineProps<{ teams: TeamInterface[] }>();
+const { teams } = defineProps<{ teams: TeamResponse[] }>();
 </script>
 <template>
   <div>

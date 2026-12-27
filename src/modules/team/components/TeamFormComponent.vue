@@ -2,7 +2,6 @@
 import { ref } from 'vue';
 import { teamStore } from '../store/TeamStore';
 import { useGetChampionships } from 'src/modules/championship/composables/useGetChampionships';
-import type { PersonInterface } from 'src/modules/person/interfaces/PersonInterface';
 
 const store = teamStore();
 const showModal = ref<boolean>(false);
@@ -45,7 +44,7 @@ const { data: championshipFiltered } = useGetChampionships({});
     :person="personSearch"
     @showModal="showModal = $event"
     @person="
-      (person: PersonInterface) => {
+      (person) => {
         store.team.personName = person.firstName + ' ' + person.lastName;
         store.team.personId = person.id;
       }

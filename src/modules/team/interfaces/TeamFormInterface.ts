@@ -1,7 +1,7 @@
 export interface TeamForm {
-  id: string | null;
+  id: number | null;
   name: string | null;
-  personId: string | null;
+  personId: number | null;
   personName: string | null;
-  championshipId: string | null;
+  championshipId: number | null;
 }

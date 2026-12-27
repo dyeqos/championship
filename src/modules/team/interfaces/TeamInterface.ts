@@ -18,10 +18,11 @@ export interface TeamInterface {
 }
 
 export interface TeamResponse {
-  id: string;
+  id: number;
   name: string;
   teamUser: PersonInterface;
   championship: Championship;
   color: Param | null;
   state: number;
+  crestUrl?: string | null; //por agregar escudo del equipo
 }

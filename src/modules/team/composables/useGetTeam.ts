@@ -15,9 +15,11 @@ export const useGetTeams = () => {
   const { getTeams } = teamService;
 
   const teamFilter = computed<TeamFilter>(() => ({
-    championshipId: route.query.championshipId as string | null,
+    championshipId: route.query.championshipId ? Number(route.query.championshipId) : null,
     state: route.query.state ? Number(route.query.state) : null,
     management: route.query.management ? Number(route.query.management) : null,
+    version: route.query.version ? Number(route.query.version) : null,
+    category: route.query.category ? Number(route.query.category) : null,
   }));
   const getTeamsFn = async (filter: TeamFilter) => {
     try {
@@ -34,6 +36,7 @@ export const useGetTeams = () => {
       queryKey: getTeamsQueryKey(filter),
       queryFn: () => getTeamsFn(filter),
       retry: false,
+      staleTime: 0,
     });
     store.setTeams(response);
     return response;

@@ -1,31 +1,19 @@
 <script setup lang="ts">
-// import { computed } from 'vue';
-import type { TeamInterface } from '../interfaces/TeamInterface';
+import { useApproveTeam } from '../composables/useApproveTeam';
+import { concatString, getInitialsName } from 'src/platform/tools/utils/FormatStringsUtil';
+import { TeamState } from '../enums/TeamStateEnum';
+import type { TeamResponse } from '../interfaces/TeamInterface';
 
-const { team } = defineProps<{ team: TeamInterface }>();
-
-// const initials = computed(() => {
-//   const name = (team.name ?? '').trim();
-//   const parts = name.split(' ').filter((part) => part.length > 0);
-
-//   if (parts.length === 0) return '';
-
-//   const firstPart = parts[0] ?? '';
-//   if (parts.length === 1) return firstPart.slice(0, 2).toUpperCase();
-
-//   const secondPart = parts[1] ?? '';
-//   const first = firstPart[0] ?? '';
-//   const second = secondPart[0] ?? '';
-//   return `${first}${second}`.toUpperCase();
-// });
+const { team } = defineProps<{ team: TeamResponse }>();
+const { approvedTeam, isPending } = useApproveTeam();
 </script>
 <template>
   <q-card class="">
     <q-card-section class="row items-center q-py-sm q-px-md">
       <div class="col-auto">
         <q-avatar class="q-mr-md" size="xl" color="primary" text-color="white">
-          <!-- <img v-if="team.crestUrl" :src="team.crestUrl" :alt="team.name" /> -->
-          <!-- <div v-else class="text-h6">{{ initials }}</div> -->
+          <img v-if="team.crestUrl" :src="team.crestUrl" :alt="team.name" />
+          <div v-else class="text-h6">{{ getInitialsName(team.name) }}</div>
         </q-avatar>
       </div>
 
@@ -42,14 +30,22 @@ const { team } = defineProps<{ team: TeamInterface }>();
 
     <q-card-section class="team-card__content">
       <div class="row">
-        <div class="col-12 col-sm-6">
+        <div class="col-xs-6 col-sm-6">
           <div class="team-card__field">
             <div class="text-caption">Entrenador</div>
-            <div class="text-subtitle2">{{ team.teamUser ?? '-' }}</div>
+            <div class="text-subtitle2">
+              {{
+                concatString(
+                  team.teamUser.firstName,
+                  team.teamUser.lastName,
+                  team.teamUser.secondLastName,
+                ) ?? '-'
+              }}
+            </div>
           </div>
         </div>
 
-        <div class="col-12 col-sm-6">
+        <div class="col-xs-6 col-sm-6">
           <div class="team-card__field">
             <div class="text-caption">Máximo goleador</div>
             <div class="row items-center q-col-gutter-xs">
@@ -77,6 +73,16 @@ const { team } = defineProps<{ team: TeamInterface }>();
 
     <q-card-actions class="row justify-center">
       <dc-button :label="'Estadísticas'" :icon="'mdi-chart-line'" :color="'secondary'" />
+      <q-btn
+        v-if="team.state !== TeamState.ACTIVE"
+        color="positive"
+        label="Aprobar"
+        icon="mdi-check"
+        :loading="isPending"
+        @click="approvedTeam.mutate(team.id)"
+      />
+
+      <q-badge v-else color="positive" label="Aprobado" />
     </q-card-actions>
   </q-card>
 </template>

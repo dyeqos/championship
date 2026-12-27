@@ -1,5 +1,6 @@
 import type { RouteRecordRaw } from 'vue-router';
 import { routeName } from '../constants/RouteConstant';
+import { fixtureRoute } from '../../fixture/router/FixtureRoute';
 
 export const championshipRoute: RouteRecordRaw[] = [
   {
@@ -11,6 +12,7 @@ export const championshipRoute: RouteRecordRaw[] = [
         name: routeName.championshipMain,
         component: () => import('../pages/MainPage.vue'),
       },
+      fixtureRoute,
     ],
   },
 ];

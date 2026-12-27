@@ -5,12 +5,6 @@ export const getParamOptions = (domain: string) => {
   const query = useParamsDomain(domain);
   return {
     ...query,
-    data: computed(
-      () =>
-        query.data.value?.map((param) => ({
-          description: param.description,
-          value: param.value,
-        })) || [],
-    ),
+    data: computed(() => query.data.value ?? []),
   };
 };
