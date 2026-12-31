@@ -1,10 +1,13 @@
 import { api } from 'src/boot/axios';
-import type { ChampionshipFormInterface } from '../interfaces/ChampionshipFormInterface';
+import type {
+  ChampionshipFormInterface,
+  CreateChampionshipRequest,
+} from '../interfaces/ChampionshipFormInterface';
 import type { Championship } from '../interfaces/ChampionshipInterface';
 import type { ChampionshipFilter } from '../interfaces/ChampionshipFilterInterface';
 
 export const championshipService = {
-  async createChampionship(payload: ChampionshipFormInterface): Promise<Championship> {
+  async createChampionship(payload: CreateChampionshipRequest): Promise<Championship> {
     const { data } = await api.post('/championship', payload);
     return data;
   },

@@ -2,6 +2,7 @@
 import { useRouter } from 'vue-router';
 import { championshipStore } from '../store/ChampionshipStore';
 import { routeName } from '../../team/constants/RouteConstant';
+import { routeName as routeNameChampionship } from '../constants/RouteConstant';
 import { routeName as rounteNameFixture } from '../../fixture/constants/RouteConstant';
 import type { Championship } from '../interfaces/ChampionshipInterface';
 
@@ -100,6 +101,19 @@ const statusColor = props.championship.state ? 'positive' : 'negative';
           "
           :outline="true"
           :tooltip="'Editar campeonato'"
+        />
+        <dc-button
+          rounded
+          icon="mdi-cog-outline"
+          color="primary"
+          tooltip="Configurar campeonato"
+          :action="
+            () =>
+              router.push({
+                name: routeNameChampionship.championshipConfiguration,
+                params: { id: props.championship.id },
+              })
+          "
         />
         <dc-button
           rounded

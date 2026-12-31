@@ -2,7 +2,7 @@ import type { Param } from 'src/modules/param/interfaces/ParamInterface';
 import type { ChampionshipState } from '../enums/ChampionshipStateEnum';
 
 export interface Championship {
-  id: string;
+  id: number;
   category: Param;
   dateEnd: string | null;
   dateInit: string;
@@ -14,4 +14,7 @@ export interface Championship {
   version: number;
   tags?: string[];
   progress: number;
+  minTeams: number;
+  maxTeams: number | null;
+  timezone: string;
 }

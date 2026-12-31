@@ -6,12 +6,13 @@ import { hideLoading, showLoading } from 'src/platform/tools/utils/LoadingUtil';
 
 const store = championshipStore();
 
-const { createChampionship } = useChampionship();
+const { createChampionship, buildRequest } = useChampionship();
 
 const createChampionshipAction = async () => {
   try {
     showLoading();
-    await createChampionship.mutateAsync(store.championship);
+    const request = buildRequest();
+    await createChampionship.mutateAsync(request);
     store.clearChampionship();
     store.showModal = false;
   } finally {

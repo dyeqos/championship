@@ -53,11 +53,11 @@ const rules = computed(() => {
     class="q-pa-xs q-mb-sm"
     v-model="pickerValue"
     :label="props.label"
-    :placeholder="props.placeholder"
+    :placeholder="props.placeholder ?? 'AAAA-MM-DD'"
     :disable="props.disabled"
     :name="props.name"
     :rules="rules"
-    :mask="'NN/NN/NNNN'"
+    mask="####-##-##"
     @clear="() => emit('update:modelValue', null)"
   >
     <template #append>
@@ -68,7 +68,7 @@ const rules = computed(() => {
             :min="props.min"
             :max="props.max"
             today-btn
-            mask="DD/MM/YYYY"
+            mask="YYYY-MM-DD"
             :locale="myLocale"
           >
             <div class="row items-center justify-end q-pa-sm">

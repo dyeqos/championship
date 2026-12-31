@@ -3,16 +3,21 @@ import { defineStore } from 'pinia';
 import type { Championship } from '../interfaces/ChampionshipInterface';
 import type { ChampionshipFormInterface } from '../interfaces/ChampionshipFormInterface';
 
+const createInitialChampionship = (): ChampionshipFormInterface => ({
+  id: null,
+  name: null,
+  management: null,
+  category: null,
+  gender: null,
+  dateInit: null,
+  dateFinish: null,
+  minTeams: 2,
+  maxTeams: 8,
+  timezone: 'America/La_Paz',
+});
+
 export const championshipStore = defineStore('championshipStore', () => {
-  const championship = ref<ChampionshipFormInterface>({
-    id: null,
-    name: null,
-    management: null,
-    version: null,
-    category: null,
-    gender: null,
-    dateInit: null,
-  });
+  const championship = ref<ChampionshipFormInterface>(createInitialChampionship());
   const championships = ref<Championship[]>([]);
   const showModal = ref(false);
   const showUpdateModal = ref(false);
@@ -21,24 +26,22 @@ export const championshipStore = defineStore('championshipStore', () => {
     championships,
     showModal,
     showUpdateModal,
-    setChampionship(championshipData: Championship) {
+    setChampionship(data: Championship) {
       championship.value = {
-        ...championshipData,
-        name: championshipData.name.value,
-        management: championshipData.management,
-        category: championshipData.category.value,
+        id: data.id,
+        name: data.name.value,
+        management: data.management,
+        category: data.category.value,
+        gender: data.gender,
+        dateInit: data.dateInit,
+        dateFinish: data.dateEnd,
+        minTeams: data.minTeams,
+        maxTeams: data.maxTeams,
+        timezone: data.timezone,
       };
     },
     clearChampionship() {
-      championship.value = {
-        id: null,
-        name: null,
-        management: null,
-        version: null,
-        category: null,
-        gender: null,
-        dateInit: null,
-      };
+      championship.value = createInitialChampionship();
     },
   };
 });

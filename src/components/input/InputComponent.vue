@@ -1,12 +1,19 @@
 <script setup lang="ts">
 import { computed, ref, watch, toRefs } from 'vue';
 import { QInput } from 'quasar';
-import { maxLengthRule, minLengthRule, requiredRule } from 'src/platform/tools/utils/RulesUtil';
+import {
+  maxLengthRule,
+  minLengthRule,
+  minRule,
+  requiredRule,
+} from 'src/platform/tools/utils/RulesUtil';
 import type { InputInterface, InputModelValue } from './InputInterface';
 
 const props = defineProps<InputInterface>();
 
-const { label, placeholder, disabled } = toRefs(props as InputInterface & Record<string, unknown>);
+const { label, placeholder, disabled, type } = toRefs(
+  props as InputInterface & Record<string, unknown>,
+);
 
 const isNumericValue = computed(() => typeof props.modelValue === 'number');
 
@@ -60,6 +67,12 @@ const rules = computed(() => {
   if (props.minLength) {
     result.push(minLengthRule(props.minLength));
   }
+  if (props.min) {
+    result.push(minRule(props.min));
+  }
+  if (props.max) {
+    result.push(minRule(props.max));
+  }
 
   return result;
 });
@@ -79,11 +92,12 @@ defineExpose({
     dense
     filled
     ref="inputRef"
-    :model-value="localValue"
-    :label="label"
-    :placeholder="placeholder"
     :disable="disabled"
+    :label="label"
+    :model-value="localValue"
+    :placeholder="placeholder"
     :rules="rules"
+    :type="type"
     @update:model-value="onInput($event)"
     @focus="onFocus"
     @blur="onBlur"

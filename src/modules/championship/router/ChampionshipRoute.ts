@@ -12,6 +12,11 @@ export const championshipRoute: RouteRecordRaw[] = [
         name: routeName.championshipMain,
         component: () => import('../pages/MainPage.vue'),
       },
+      {
+        path: ':id/configuration',
+        name: routeName.championshipConfiguration,
+        component: () => import('../pages/ConfigurationPage.vue'),
+      },
       fixtureRoute,
     ],
   },

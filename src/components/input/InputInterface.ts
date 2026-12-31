@@ -1,11 +1,14 @@
 export type InputModelValue = string | number | null;
 
 export interface InputInterface {
-  label?: string;
-  modelValue?: InputModelValue;
   disabled?: boolean;
+  label?: string;
+  max?: number;
+  min?: number;
+  maxLength?: number;
+  minLength?: number;
+  modelValue?: InputModelValue;
   placeholder?: string;
   required?: boolean;
-  minLength?: number;
-  maxLength?: number;
+  type?: 'number' | 'text';
 }
